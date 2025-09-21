@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de Marketing</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f7fb;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      border-radius: 0 0 20px 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+    main {
+      padding: 2rem;
+      max-width: 1300px;
+      margin: auto;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #2575fc;
+    }
+    .value {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-top: .5rem;
+    }
+    .charts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 2rem;
+    }
+    canvas {
+      background: #fff;
+      border-radius: 15px;
+      padding: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 100% !important;
+      height: 400px !important;
+    }
+    button {
+      display: block;
+      margin: 2rem auto;
+      padding: .7rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      background: #2575fc;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    button:hover {
+      background: #1a5ed9;
+    }
+    .campaigns {
+      margin-top: 3rem;
+    }
+    .campaign-card {
+      background: #fff;
+      border-left: 5px solid #2575fc;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    }
+    .campaign-card h3 {
+      margin: 0;
+      color: #2575fc;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📊 Dashboard Dinámico de Marketing</h1>
+    <p>Visualiza tus clientes, segmentación, churn rate y campañas activas</p>
+  </header>
+
+  <main>
+    <div class="cards">
+      <div class="card">
+        <h2>Total Clientes</h2>
+        <div id="totalClientes" class="value">0</div>
+      </div>
+      <div class="card">
+        <h2>Nuevos este mes</h2>
+        <div id="nuevosClientes" class="value">0</div>
+      </div>
+      <div class="card">
+        <h2>Clientes Perdidos</h2>
+        <div id="clientesPerdidos" class="value">0</div>
+      </div>
+      <div class="card">
+        <h2>Churn Rate</h2>
+        <div id="churnRate" class="value">0%</div>
+      </div>
+    </div>
+
+    <div class="charts">
+      <canvas id="growthChart"></canvas>
+      <canvas id="segmentChart"></canvas>
+      <canvas id="churnChart"></canvas>
+    </div>
+
+    <button onclick="refrescarDatos()">🔄 Refrescar Datos</button>
+
+    <div class="campaigns">
+      <h2>📢 Campañas de Marketing Activas</h2>
+      <div class="campaign-card">
+        <h3>Campaña Instagram Reels - Moda y Lifestyle</h3>
+        <p><strong>Objetivo:</strong> Aumentar el engagement entre mujeres de 20 a 28 años.</p>
+        <p><strong>Duración:</strong> 1 - 30 de Septiembre</p>
+        <p><strong>Métrica clave:</strong> Alcanzar +10,000 visualizaciones orgánicas.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Datos iniciales simulados
+    let clientes = 100;
+    let nuevos = 15;
+    let perdidos = 8;
+
+    function actualizarValores() {
+      document.getElementById("totalClientes").textContent = clientes;
+      document.getElementById("nuevosClientes").textContent = nuevos;
+      document.getElementById("clientesPerdidos").textContent = perdidos;
+      let churn = ((perdidos / clientes) * 100).toFixed(1);
+      document.getElementById("churnRate").textContent = churn + "%";
+    }
+
+    // Gráfico de crecimiento
+    const ctxGrowth = document.getElementById('growthChart');
+    const growthChart = new Chart(ctxGrowth, {
+      type: 'line',
+      data: {
+        labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'],
+        datasets: [{
+          label: 'Clientes activos',
+          data: [80, 85, 90, 100, 108, clientes],
+          borderColor: '#2575fc',
+          backgroundColor: 'rgba(37, 117, 252, 0.2)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {responsive: true, maintainAspectRatio: false}
+    });
+
+    // Gráfico de segmentación
+    const ctxSegment = document.getElementById('segmentChart');
+    const segmentChart = new Chart(ctxSegment, {
+      type: 'pie',
+      data: {
+        labels: ['18-24', '25-34', '35-44'],
+        datasets: [{
+          data: [55, 35, 10],
+          backgroundColor: ['#6a11cb', '#2575fc', '#00c9a7']
+        }]
+      },
+      options: {responsive: true, maintainAspectRatio: false}
+    });
+
+    // Gráfico de churn
+    const ctxChurn = document.getElementById('churnChart');
+    const churnChart = new Chart(ctxChurn, {
+      type: 'bar',
+      data: {
+        labels: ['Clientes perdidos'],
+        datasets: [{
+          label: 'Churn',
+          data: [perdidos],
+          backgroundColor: '#ff4b5c'
+        }]
+      },
+      options: {responsive: true, maintainAspectRatio: false, scales: {y: {beginAtZero: true}}}
+    });
+
+    // Refrescar datos simulados
+    function refrescarDatos() {
+      nuevos = Math.floor(Math.random() * 20);
+      perdidos = Math.floor(Math.random() * 10);
+      clientes = 100 + nuevos - perdidos;
+      actualizarValores();
+      growthChart.data.datasets[0].data.push(clientes);
+      growthChart.data.labels.push('Nuevo');
+      growthChart.update();
+      segmentChart.data.datasets[0].data = [
+        Math.floor(Math.random()*60),
+        Math.floor(Math.random()*30),
+        Math.floor(Math.random()*20)
+      ];
+      segmentChart.update();
+      churnChart.data.datasets[0].data = [perdidos];
+      churnChart.update();
+    }
+
+    actualizarValores();
+  </script>
+</body>
+</html>
