@@ -3,70 +3,106 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Social Media Content Generator</title>
+  <title>SocialGenius</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    .gradient-bg { background: linear-gradient(135deg,#f5f7fa 0%,#c3cfe2 100%); }
-    @keyframes fadeIn { from { opacity:0; transform:translateY(10px) } to { opacity:1; transform:none } }
-    .animate-fade-in { animation: fadeIn .45s ease-out forwards }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, #8b5cf6, #4338ca, #1e1b4b);
+      min-height: 100vh;
+      color: #fff;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 1.5rem;
+      box-shadow: 0 0 25px rgba(139, 92, 246, 0.3);
+    }
+    .glow-btn {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      border-radius: 9999px;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      transition: all .2s ease;
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+    }
+    .glow-btn:hover {
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+      transform: translateY(-1px);
+    }
+    .glass-input, .glass-select {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 0.75rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+    }
+    .glass-input::placeholder {
+      color: #d1d5db;
+    }
+    .glass-select option {
+      background: #1e1b4b;
+      color: #fff;
+    }
+    /* Simple fade-in animation */
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fade-in 0.5s ease-out forwards;
+    }
   </style>
 </head>
-<body class="gradient-bg text-gray-800">
-  <div class="container mx-auto p-4 md:p-8">
-    <header class="flex justify-between items-center mb-8">
-      <div class="flex items-center space-x-3">
-        <i class="fas fa-rocket text-3xl text-indigo-600"></i>
-        <h1 class="text-2xl font-bold">SocialGenius</h1>
-      </div>
-      <div class="flex items-center space-x-6">
-        <a href="#" class="text-gray-600 hover:text-indigo-600">Dashboard</a>
-        <a href="#" class="text-gray-600 hover:text-indigo-600">History</a>
-        <img src="https://placehold.co/40x40/6366f1/ffffff?text=U" class="rounded-full" alt="user">
-      </div>
-    </header>
+<body class="flex flex-col">
+  <header class="flex justify-between items-center px-8 py-6">
+    <div class="flex items-center space-x-3">
+      <i class="fas fa-rocket text-3xl text-indigo-400"></i>
+      <h1 class="text-2xl font-bold">SocialGenius</h1>
+    </div>
+    <nav class="flex items-center space-x-6">
+      <a href="#" class="hover:text-indigo-300">Dashboard</a>
+      <a href="#" class="hover:text-indigo-300">History</a>
+      <div class="w-10 h-10 flex items-center justify-center bg-indigo-500 rounded-full">U</div>
+    </nav>
+  </header>
 
-    <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-      <div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-lg">
-        <h2 class="text-2xl font-bold mb-6">Create New Content</h2>
+  <main class="flex flex-col lg:flex-row justify-center items-start gap-10 px-8 py-6">
+    <div class="glass-card p-8 w-full lg:w-[480px]">
+      <h2 class="text-xl font-semibold mb-6">Create New Content</h2>
 
-        <div class="mb-6">
-          <label class="block text-sm font-medium mb-2">1. Niche</label>
-          <input id="niche" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="e.g., Korean food">
-        </div>
+      <div class="space-y-5">
+        <input id="niche" class="glass-input" placeholder="Niche (e.g. Korean Food)">
+        <input id="language" class="glass-input" placeholder="Language (e.g. Spanish)">
 
-        <div class="mb-6">
-          <label class="block text-sm font-medium mb-2">2. Language</label>
-          <input id="language" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="e.g., Spanish">
-        </div>
-
-        <div class="mb-6">
-          <label class="block text-sm font-medium mb-2">3. Platform</label>
+        <div>
+          <label class="block mb-2 text-sm">Platform</label>
           <div class="flex gap-4">
-            <button type="button" class="platform-btn flex-1 p-4 rounded-lg border-2 border-indigo-500 bg-indigo-50 text-indigo-700 font-semibold" data-platform="Instagram">
-              <i class="fab fa-instagram mr-2"></i>Instagram
-            </button>
-            <button type="button" class="platform-btn flex-1 p-4 rounded-lg border border-gray-300 hover:border-indigo-500" data-platform="TikTok">
-              <i class="fab fa-tiktok mr-2"></i>TikTok
-            </button>
+            <button class="platform-btn flex-1 py-3 rounded-lg bg-indigo-500/80 border border-white/20" data-platform="Instagram">Instagram</button>
+            <button class="platform-btn flex-1 py-3 rounded-lg bg-white/10 border border-white/20 hover:bg-indigo-400/40" data-platform="TikTok">TikTok</button>
           </div>
         </div>
 
-        <div class="mb-6">
-          <label class="block text-sm font-medium mb-2">4. Content Type</label>
-          <select id="content-type" class="w-full p-3 border border-gray-300 rounded-lg">
+        <div>
+          <label class="block mb-2 text-sm">Content Type</label>
+          <select id="content-type" class="glass-select">
             <option>Reel</option>
-            <option selected>Carousel</option>
+            <option>Carousel</option>
+            <option>Post (Caption with Hashtags)</option>
+            <option selected>Post (Image with Text)</option>
             <option>Single Image</option>
             <option>Story</option>
           </select>
         </div>
 
-        <div class="mb-6">
-          <label class="block text-sm font-medium mb-2">5. Audience Age</label>
-          <select id="audience-age" class="w-full p-3 border border-gray-300 rounded-lg">
+        <div>
+          <label class="block mb-2 text-sm">Audience Age</label>
+          <select id="audience-age" class="glass-select">
             <option selected>Teens</option>
             <option>Millennials</option>
             <option>Gen Z</option>
@@ -74,9 +110,9 @@
           </select>
         </div>
 
-        <div class="mb-6">
-          <label class="block text-sm font-medium mb-2">6. Audience Gender</label>
-          <select id="audience-gender" class="w-full p-3 border border-gray-300 rounded-lg">
+        <div>
+          <label class="block mb-2 text-sm">Audience Gender</label>
+          <select id="audience-gender" class="glass-select">
             <option selected>All</option>
             <option>Male</option>
             <option>Female</option>
@@ -84,87 +120,72 @@
           </select>
         </div>
 
-        <div class="mb-6">
-          <label class="block text-sm font-medium mb-2">7. Tone of Voice</label>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <button type="button" class="tone-btn p-3 rounded-lg border border-gray-300" data-tone="Funny 😄">Funny 😄</button>
-            <button type="button" class="tone-btn p-3 rounded-lg border border-gray-300" data-tone="Professional 👔">Professional 👔</button>
-            <button type="button" class="tone-btn p-3 rounded-lg border-2 border-indigo-500 bg-indigo-50 text-indigo-700" data-tone="Inspirational ✨">Inspirational ✨</button>
-            <button type="button" class="tone-btn p-3 rounded-lg border border-gray-300" data-tone="Casual 👋">Casual 👋</button>
+        <div>
+          <label class="block mb-2 text-sm">Tone of Voice</label>
+          <div class="flex gap-3 flex-wrap">
+            <button class="tone-btn px-4 py-2 rounded-lg bg-white/10 border border-white/20" data-tone="Funny 😄">😄</button>
+            <button class="tone-btn px-4 py-2 rounded-lg bg-white/10 border border-white/20" data-tone="Professional 👔">👔</button>
+            <button class="tone-btn px-4 py-2 rounded-lg bg-indigo-500/80 border border-white/20" data-tone="Inspirational ✨">✨</button>
+            <button class="tone-btn px-4 py-2 rounded-lg bg-white/10 border border-white/20" data-tone="Casual 👋">👋</button>
           </div>
         </div>
 
-        <button id="generate-btn" class="w-full bg-indigo-600 text-white py-4 rounded-lg font-semibold hover:bg-indigo-700 transition">
-          <i class="fas fa-sparkles mr-2"></i>Generate Content
-        </button>
-      </div>
-
-      <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
-        <h3 class="text-xl font-bold mb-4">Your Generated Content</h3>
-        <div id="generated-content-container" class="h-[500px] overflow-auto pr-2">
-          <div id="placeholder" class="p-4 border border-gray-200 rounded-lg bg-gray-50">
-            <p class="text-sm text-gray-500 text-center">Click "Generate Content" to see the magic happen!</p>
+        <div>
+          <label class="block mb-2 text-sm">Output Format</label>
+          <div class="flex gap-4">
+            <label class="flex items-center gap-2">
+              <input type="radio" name="output-format" value="normal" checked> Normal
+            </label>
+            <label class="flex items-center gap-2">
+              <input type="radio" name="output-format" value="json"> JSON
+            </label>
           </div>
         </div>
       </div>
-    </main>
-  </div>
+
+      <div class="flex justify-center mt-8">
+        <button id="generate-btn" class="glow-btn w-full">Generate Content 🚀</button>
+      </div>
+    </div>
+
+    <div class="glass-card p-8 w-full lg:w-[480px]">
+      <h3 class="text-lg font-semibold mb-4">Your Generated Content ✨</h3>
+      <div id="generated-content-container" class="h-[500px] overflow-auto">
+        <div id="placeholder" class="p-4 border border-white/20 rounded-lg bg-white/5 text-center text-sm text-gray-300">
+          Click "Generate Content" to see the magic happen!
+        </div>
+      </div>
+    </div>
+  </main>
 
   <script>
   (function(){
-    // helpers
     function setActive(buttons, activeBtn) {
       buttons.forEach(b => {
-        b.classList.remove('border-2','border-indigo-500','bg-indigo-50','text-indigo-700');
-        b.classList.add('border','border-gray-300');
+        b.classList.remove('bg-indigo-500/80');
+        b.classList.add('bg-white/10');
       });
       if (activeBtn) {
-        activeBtn.classList.remove('border','border-gray-300');
-        activeBtn.classList.add('border-2','border-indigo-500','bg-indigo-50','text-indigo-700');
+        activeBtn.classList.remove('bg-white/10');
+        activeBtn.classList.add('bg-indigo-500/80');
       }
     }
 
-    // --- START: NEW & IMPROVED COPY FUNCTION ---
-    // This function is more resilient. It tries the modern clipboard API first,
-    // and if that fails (e.g., due to security restrictions), it uses a reliable fallback.
     async function copyToClipboard(text) {
-      // Try the modern Clipboard API first
       if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(text);
-          return; // Success!
-        } catch (err) {
-          console.warn("Modern clipboard API failed. Falling back.", err);
-          // Don't throw yet, try the fallback method.
-        }
+        try { await navigator.clipboard.writeText(text); return; }
+        catch {}
       }
-
-      // Fallback for older browsers or insecure contexts
       const textArea = document.createElement("textarea");
       textArea.value = text;
       textArea.style.position = "absolute";
       textArea.style.left = "-9999px";
-      textArea.setAttribute("readonly", "");
       document.body.appendChild(textArea);
-      
       textArea.select();
-      
-      let success = false;
-      try {
-        success = document.execCommand("copy");
-      } catch (err) {
-        console.error("Fallback execCommand threw an error.", err);
-      }
-
+      document.execCommand("copy");
       document.body.removeChild(textArea);
-
-      if (!success) {
-        throw new Error("Both copy methods failed.");
-      }
     }
-    // --- END: NEW & IMPROVED COPY FUNCTION ---
 
-    // DOM refs
     const toneBtns = Array.from(document.querySelectorAll('.tone-btn'));
     const platformBtns = Array.from(document.querySelectorAll('.platform-btn'));
     const generateBtn = document.getElementById('generate-btn');
@@ -185,7 +206,6 @@
         setActive(toneBtns, btn);
       });
     });
-
     platformBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         selectedPlatform = btn.dataset.platform;
@@ -201,65 +221,77 @@
       const contentType = document.getElementById('content-type').value;
       const audienceAge = document.getElementById('audience-age').value;
       const audienceGender = document.getElementById('audience-gender').value;
+      const outputFormat = document.querySelector('input[name="output-format"]:checked').value;
 
-      const templatePosts = [
-        { post_number: 1, topic: "work setup", goal: "Educate", hook_style: "Question", callToAction:"Comment", tags:"#koreanfood" },
-        { post_number: 2, topic: "product reviews", goal: "Promote a product", hook_style: "Question", callToAction:"Share", tags:"#koreanfood" },
-        { post_number: 3, topic: "motivation", goal: "Motivate", hook_style: "Question", callToAction:"Double tap", tags:"#koreanfood" },
-        { post_number: 4, topic: "routine", goal: "Educate", hook_style: "Question", callToAction:"Follow", tags:"#koreanfood" },
-        { post_number: 5, topic: "hacks", goal: "Educate", hook_style: "Question", callToAction:"Tag", tags:"#koreanfood" }
-      ];
+      const jsonOutput = { niche, language, platform: selectedPlatform, content_type: contentType, audience_age: audienceAge, audience_gender: audienceGender, tone: selectedTone };
+      let outputHtml = "";
+      
+      const captionText = `✨ ¡Embárcate en una aventura de sabores que te cambiará la vida! 🚀 La comida coreana es más que solo comida, es una explosión de cultura, color y pasión en cada bocado. 🌶️🍜\n\nNo tengas miedo de probar algo nuevo. Cada plato, desde el picante kimchi hasta el reconfortante bibimbap, cuenta una historia. ¡Atrévete a descubrir tu nueva obsesión! 🔥\n\n¿Cuál es tu plato coreano favorito o cuál te mueres por probar? ¡Cuéntanos en los comentarios! 👇`;
+      const hashtagsText = `#ComidaCoreana #KFood #AventuraCulinaria #SaboresDeCorea #Instafood #FoodieEspañol #Kimchi #Bibimbap #AnimateAProbar`;
 
-      let posts;
-      if (/reel|single image/i.test(contentType)) {
-        posts = templatePosts.slice(0, 1);
-      } else if (/story/i.test(contentType)) {
-        posts = templatePosts.slice(0, 2);
+      if (outputFormat === "json") {
+        const jsonString = JSON.stringify(jsonOutput, null, 2);
+        outputHtml = `
+          <div class="p-5 border border-white/20 rounded-lg bg-white/5 animate-fade-in">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs font-semibold uppercase text-purple-300 bg-purple-700/40 px-2 py-1 rounded-full">Generated JSON</span>
+              <button id="copy-json-btn" class="px-3 py-1 text-sm rounded text-gray-200 hover:bg-white/10">
+                <i class="fas fa-copy mr-1"></i>Copy
+              </button>
+            </div>
+            <pre class="text-xs text-gray-200 whitespace-pre-wrap">${jsonString}</pre>
+          </div>
+        `;
       } else {
-        posts = templatePosts.slice(0, 5);
+        const fullPostText = `${captionText}\n\n${hashtagsText}`;
+        outputHtml = `
+          <div class="bg-slate-800/70 rounded-xl p-4 animate-fade-in">
+            <div class="flex justify-between items-center mb-4">
+              <h4 class="font-semibold text-gray-100">Post Preview</h4>
+              <button id="copy-post-btn" class="px-3 py-1 text-sm rounded bg-slate-700 hover:bg-slate-600 text-gray-300">
+                <i class="fas fa-copy mr-1"></i>Copy Post
+              </button>
+            </div>
+            <div class="border border-slate-600 rounded-lg overflow-hidden">
+              <img src="img/food.png" alt="Post Preview" class="w-full h-full object-cover">
+              <div class="p-4">
+                <p class="text-gray-300 text-sm whitespace-pre-wrap">${fullPostText}</p>
+              </div>
+            </div>
+          </div>
+        `;
       }
 
-      const jsonOutput = { niche, language, platform: selectedPlatform, content_type: contentType, audience_age: audienceAge, audience_gender: audienceGender, tone: selectedTone, posts };
-      const jsonString = JSON.stringify(jsonOutput, null, 2);
-
-      contentContainer.innerHTML = `
-        <div class="p-5 border border-gray-200 rounded-lg bg-white animate-fade-in">
-          <div class="flex justify-between items-center mb-3">
-            <span class="text-xs font-semibold uppercase text-purple-600 bg-purple-100 px-2 py-1 rounded-full">Generated JSON</span>
-            <button id="copy-btn" title="Copy to clipboard" class="px-3 py-1 text-sm rounded text-gray-500 hover:bg-gray-100 hover:text-gray-800 transition-all duration-200">
-              <i class="fas fa-copy mr-1"></i>Copy
-            </button>
-          </div>
-          <pre class="text-xs text-gray-700 whitespace-pre-wrap">${jsonString}</pre>
-        </div>
-      `;
-
-      const copyBtn = document.getElementById('copy-btn');
-      if (copyBtn) {
-        // --- START: NEW BUTTON CLICK HANDLER WITH VISUAL FEEDBACK ---
-        copyBtn.addEventListener('click', async () => {
+      contentContainer.innerHTML = outputHtml;
+      
+      // Attach copy handlers after updating innerHTML
+      const copyJsonBtn = document.getElementById('copy-json-btn');
+      if (copyJsonBtn) {
+        copyJsonBtn.addEventListener('click', async () => {
           try {
-            await copyToClipboard(jsonString);
-            // Success feedback
-            copyBtn.innerHTML = '<i class="fas fa-check mr-1"></i>Copied!';
-            copyBtn.classList.add('text-green-600');
-          } catch (err) {
-            console.error('Final copy attempt failed:', err);
-            // Failure feedback
-            copyBtn.innerHTML = '<i class="fas fa-times mr-1"></i>Failed';
-            copyBtn.classList.add('text-red-600');
-          } finally {
-            // Reset the button after 2 seconds
-            setTimeout(() => {
-              copyBtn.innerHTML = '<i class="fas fa-copy mr-1"></i>Copy';
-              copyBtn.classList.remove('text-green-600', 'text-red-600');
-            }, 2000);
+            await copyToClipboard(JSON.stringify(jsonOutput, null, 2));
+            copyJsonBtn.innerHTML = '<i class="fas fa-check mr-1"></i>Copied!';
+          } catch {
+            copyJsonBtn.innerHTML = '<i class="fas fa-times mr-1"></i>Failed';
           }
+          setTimeout(() => { copyJsonBtn.innerHTML = '<i class="fas fa-copy mr-1"></i>Copy'; }, 2000);
         });
-        // --- END: NEW BUTTON CLICK HANDLER ---
+      }
+
+      const copyPostBtn = document.getElementById('copy-post-btn');
+      if (copyPostBtn) {
+        copyPostBtn.addEventListener('click', async () => {
+          const fullPostText = `${captionText}\n\n${hashtagsText}`;
+          try {
+            await copyToClipboard(fullPostText);
+            copyPostBtn.innerHTML = '<i class="fas fa-check mr-1"></i>Copied!';
+          } catch {
+            copyPostBtn.innerHTML = '<i class="fas fa-times mr-1"></i>Failed';
+          }
+          setTimeout(() => { copyPostBtn.innerHTML = '<i class="fas fa-copy mr-1"></i>Copy Post'; }, 2000);
+        });
       }
     });
-
   })();
   </script>
 </body>
