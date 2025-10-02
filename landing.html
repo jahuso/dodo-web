@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -8,46 +8,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at top left, #8b5cf6, #4338ca, #1e1b4b);
-      min-height: 100vh;
-      color: #fff;
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 1.5rem;
-      box-shadow: 0 0 25px rgba(139, 92, 246, 0.3);
-    }
-    .glow-btn {
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      color: #fff;
-      border-radius: 9999px;
-      padding: 0.75rem 1.5rem;
-      font-weight: 600;
-      transition: all .2s ease;
-      box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
-    }
-    .glow-btn:hover {
-      box-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
-      transform: translateY(-1px);
-    }
-    .glass-input, .glass-select {
-      width: 100%;
-      padding: 0.75rem;
-      border-radius: 0.75rem;
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #fff;
-    }
+    body { font-family: 'Inter', sans-serif; background: radial-gradient(circle at top left, #8b5cf6, #4338ca, #1e1b4b); min-height: 100vh; color: #fff; }
+    .glass-card { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 1.5rem; box-shadow: 0 0 25px rgba(139, 92, 246, 0.3); }
+    .glow-btn { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; border-radius: 9999px; padding: 0.75rem 1.5rem; font-weight: 600; transition: all .2s ease; box-shadow: 0 0 12px rgba(139, 92, 246, 0.5); }
+    .glow-btn:hover { box-shadow: 0 0 20px rgba(139, 92, 246, 0.8); transform: translateY(-1px); }
+    .glass-input, .glass-select { width: 100%; padding: 0.75rem; border-radius: 0.75rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; }
     .glass-input::placeholder { color: #d1d5db; }
     .glass-select option { background: #1e1b4b; color: #fff; }
-    @keyframes fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .animate-fade-in { animation: fade-in 0.45s ease-out forwards; }
-    .lang-btn { font-size: 0.95rem; padding: .4rem .8rem; border-radius: 9999px; cursor: pointer; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); color: #fff; display:flex; gap:.5rem; align-items:center; }
-    .lang-btn.active { background: rgba(255,255,255,0.16); box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
     .image-preview { width:100%; height:12rem; border-radius: .5rem; display:flex; align-items:center; justify-content:center; font-weight:700; }
     .platform-btn, .tone-btn { transition: all .15s ease; }
     .platform-btn.bg-indigo { background-color: rgba(99,102,241,0.7); }
@@ -61,99 +28,86 @@
       <h1 class="text-2xl font-bold">SocialGenius</h1>
     </div>
     <nav class="flex items-center space-x-4">
-      <a href="#" class="hover:text-indigo-300 lang-text" data-key="dashboard">Dashboard</a>
-      <a href="#" class="hover:text-indigo-300 lang-text" data-key="history">History</a>
-
-      <!-- language toggles: flag + abbreviation -->
-      <div class="flex items-center gap-2">
-        <button id="lang-en" class="lang-btn" data-lang="en" aria-label="English">🇬🇧 <span style="font-weight:600">EN</span></button>
-        <button id="lang-es" class="lang-btn" data-lang="es" aria-label="Español">🇪🇸 <span style="font-weight:600">ES</span></button>
-      </div>
-
+      <a href="landing.html" class="hover:text-indigo-300">Basic</a>
+      <a href="smart.html" class="hover:text-indigo-300">Smart</a>
+      <a href="pro.html" class="hover:text-indigo-300">Pro</a>
+      <a href="#" class="hover:text-indigo-300">Panel</a>
+      <a href="#" class="hover:text-indigo-300">Historial</a>
       <div class="w-10 h-10 flex items-center justify-center bg-indigo-500 rounded-full">U</div>
     </nav>
   </header>
 
   <main class="flex flex-col lg:flex-row justify-center items-start gap-10 px-8 py-6">
+    <!-- Form -->
     <div class="glass-card p-8 w-full lg:w-[480px]">
-      <h2 class="text-xl font-semibold mb-6 lang-text" data-key="createContent">Create New Content</h2>
-
+      <h2 class="text-xl font-semibold mb-6">Crear Nuevo Contenido</h2>
       <div class="space-y-5">
-        <input id="niche" class="glass-input lang-placeholder" data-key="nichePlaceholder" placeholder="Niche (e.g. Korean Food)">
-
+        <input id="niche" class="glass-input" placeholder="Nicho (ej: Comida Coreana)">
         <div>
-          <label class="block mb-2 text-sm lang-text" data-key="platform">Platform</label>
+          <label class="block mb-2 text-sm">Plataforma</label>
           <div class="flex gap-4">
-            <button class="platform-btn flex-1 py-3 rounded-lg platform-btn active bg-indigo" data-platform="Instagram">Instagram</button>
-            <button class="platform-btn flex-1 py-3 rounded-lg platform-btn inactive" data-platform="TikTok">TikTok</button>
+            <button class="platform-btn flex-1 py-3 rounded-lg bg-indigo active" data-platform="Instagram">Instagram</button>
+            <button class="platform-btn flex-1 py-3 rounded-lg inactive" data-platform="TikTok">TikTok</button>
           </div>
         </div>
-
         <div>
-          <label class="block mb-2 text-sm lang-text" data-key="contentType">Content Type</label>
+          <label class="block mb-2 text-sm">Tipo de Contenido</label>
           <select id="content-type" class="glass-select">
             <option>Reel</option>
-            <option>Carousel</option>
-            <option>Post (Caption with Hashtags)</option>
-            <option selected>Post (Image with Text)</option>
-            <option>Single Image</option>
-            <option>Story</option>
+            <option>Carrusel</option>
+            <option>Post (Texto con Hashtags)</option>
+            <option selected>Post (Imagen con Texto)</option>
+            <option>Imagen Única</option>
+            <option>Historia</option>
           </select>
         </div>
-
         <div>
-          <label class="block mb-2 text-sm lang-text" data-key="audienceAge">Audience Age</label>
+          <label class="block mb-2 text-sm">Edad de la Audiencia</label>
           <select id="audience-age" class="glass-select">
-            <option selected>Teens</option>
+            <option selected>Adolescentes</option>
             <option>Millennials</option>
             <option>Gen Z</option>
-            <option>Professionals</option>
+            <option>Profesionales</option>
           </select>
         </div>
-
         <div>
-          <label class="block mb-2 text-sm lang-text" data-key="audienceGender">Audience Gender</label>
+          <label class="block mb-2 text-sm">Género de la Audiencia</label>
           <select id="audience-gender" class="glass-select">
-            <option selected>All</option>
-            <option>Male</option>
-            <option>Female</option>
-            <option>Non-binary</option>
+            <option selected>Todos</option>
+            <option>Hombres</option>
+            <option>Mujeres</option>
+            <option>No binario</option>
           </select>
         </div>
-
         <div>
-          <label class="block mb-2 text-sm lang-text" data-key="tone">Tone of Voice</label>
+          <label class="block mb-2 text-sm">Tono de Voz</label>
           <div class="flex gap-3 flex-wrap">
-            <button class="tone-btn px-4 py-2 rounded-lg bg-white/10 border border-white/20" data-tone="Funny 😄">😄</button>
-            <button class="tone-btn px-4 py-2 rounded-lg bg-white/10 border border-white/20" data-tone="Professional 👔">👔</button>
-            <button class="tone-btn px-4 py-2 rounded-lg bg-indigo border border-white/20" data-tone="Inspirational ✨">✨</button>
-            <button class="tone-btn px-4 py-2 rounded-lg bg-white/10 border border-white/20" data-tone="Casual 👋">👋</button>
+            <button class="tone-btn px-4 py-2 rounded-lg bg-white/10 border border-white/20">😄</button>
+            <button class="tone-btn px-4 py-2 rounded-lg bg-white/10 border border-white/20">👔</button>
+            <button class="tone-btn px-4 py-2 rounded-lg bg-indigo border border-white/20">✨</button>
+            <button class="tone-btn px-4 py-2 rounded-lg bg-white/10 border border-white/20">👋</button>
           </div>
         </div>
-
         <div>
-          <label class="block mb-2 text-sm lang-text" data-key="outputFormat">Output Format</label>
+          <label class="block mb-2 text-sm">Formato de Salida</label>
           <div class="flex gap-4">
             <label class="flex items-center gap-2">
-              <input type="radio" name="output-format" value="normal" checked> <span class="lang-text" data-key="normal">Normal</span>
-            </label>
-            <label class="flex items-center gap-2">
-              <input type="radio" name="output-format" value="json"> JSON
+              <input type="radio" name="output-format" value="normal" checked> Normal
             </label>
           </div>
         </div>
       </div>
-
       <div class="flex justify-center mt-8">
-        <button id="generate-btn" class="glow-btn w-full lang-text" data-key="generateBtn">Generate Content 🚀</button>
+        <button id="generate-btn" class="glow-btn w-full">Generar Contenido 🚀</button>
       </div>
     </div>
 
+    <!-- Output -->
     <div class="glass-card p-8 w-full lg:w-[480px]">
-      <h3 class="text-lg font-semibold mb-4 lang-text" data-key="generatedContent">Your Generated Content ✨</h3>
+      <h3 class="text-lg font-semibold mb-4">Tu Contenido Generado ✨</h3>
       <div id="generated-content-container" class="h-[500px] overflow-auto">
-        <div id="placeholder" class="p-4 border border-white/20 rounded-lg bg-white/5 text-center text-sm text-gray-300 lang-text" data-key="placeholder">
-          Click "Generate Content" to see the magic happen!
+        <div id="placeholder" class="p-4 border border-white/20 rounded-lg bg-white/5 text-center text-sm text-gray-300">
+          Haz clic en "Generar Contenido" para ver la magia ✨
         </div>
       </div>
     </div>
@@ -161,101 +115,23 @@
 
   <script>
   (function(){
-    /* ---------- Translations & sample captions ---------- */
-    const translations = {
-      en: {
-        dashboard: "Dashboard",
-        history: "History",
-        createContent: "Create New Content",
-        nichePlaceholder: "Niche (e.g. Korean Food)",
-        platform: "Platform",
-        contentType: "Content Type",
-        audienceAge: "Audience Age",
-        audienceGender: "Audience Gender",
-        tone: "Tone of Voice",
-        outputFormat: "Output Format",
-        normal: "Normal",
-        generateBtn: "Generate Content 🚀",
-        generatedContent: "Your Generated Content ✨",
-        placeholder: "Click \"Generate Content\" to see the magic happen!"
-      },
-      es: {
-        dashboard: "Panel",
-        history: "Historial",
-        createContent: "Crear Nuevo Contenido",
-        nichePlaceholder: "Nicho (ej: Comida Coreana)",
-        platform: "Plataforma",
-        contentType: "Tipo de Contenido",
-        audienceAge: "Edad de la Audiencia",
-        audienceGender: "Género de la Audiencia",
-        tone: "Tono de Voz",
-        outputFormat: "Formato de Salida",
-        normal: "Normal",
-        generateBtn: "Generar Contenido 🚀",
-        generatedContent: "Tu Contenido Generado ✨",
-        placeholder: "Haz clic en \"Generar Contenido\" para ver la magia ✨"
-      }
-    };
-
-    let currentLang = 'en';
-
-    function applyTranslations(lang) {
-      document.querySelectorAll('.lang-text').forEach(el => {
-        const key = el.dataset.key;
-        if (key && translations[lang][key]) el.textContent = translations[lang][key];
-      });
-      document.querySelectorAll('.lang-placeholder').forEach(el => {
-        const key = el.dataset.key;
-        if (key && translations[lang][key]) el.placeholder = translations[lang][key];
-      });
-
-      // set active style on lang buttons
-      document.querySelectorAll('[data-lang]').forEach(btn => btn.classList.remove('active'));
-      const btn = document.querySelector(`[data-lang="${lang}"]`);
-      if (btn) btn.classList.add('active');
-
-      currentLang = lang;
-    }
-
-    document.getElementById('lang-en').addEventListener('click', () => applyTranslations('en'));
-    document.getElementById('lang-es').addEventListener('click', () => applyTranslations('es'));
-    applyTranslations(currentLang); // default
-
-    /* ---------- UI behavior (platform / tone) ---------- */
-    function setActive(buttons, activeBtn) {
-      buttons.forEach(b => {
-        b.classList.remove('bg-indigo');
-        b.classList.remove('active');
-        b.classList.add('inactive');
-      });
-      if (activeBtn) {
-        activeBtn.classList.remove('inactive');
-        activeBtn.classList.add('bg-indigo');
-        activeBtn.classList.add('active');
-      }
-    }
-
     const toneBtns = Array.from(document.querySelectorAll('.tone-btn'));
     const platformBtns = Array.from(document.querySelectorAll('.platform-btn'));
     const generateBtn = document.getElementById('generate-btn');
     const contentContainer = document.getElementById('generated-content-container');
     const placeholder = document.getElementById('placeholder');
 
-    let selectedTone = 'Inspirational ✨';
+    let selectedTone = '✨';
     let selectedPlatform = 'Instagram';
 
-    // init tone & platform active states
-    const initialToneBtn = toneBtns.find(b => b.dataset.tone === selectedTone);
-    if (initialToneBtn) {
-      toneBtns.forEach(b => b.classList.remove('bg-indigo'));
-      initialToneBtn.classList.add('bg-indigo');
+    function setActive(buttons, activeBtn) {
+      buttons.forEach(b => { b.classList.remove('bg-indigo','active'); b.classList.add('inactive'); });
+      if (activeBtn) { activeBtn.classList.remove('inactive'); activeBtn.classList.add('bg-indigo','active'); }
     }
-    const initialPlatformBtn = platformBtns.find(b => b.dataset.platform === selectedPlatform);
-    if (initialPlatformBtn) setActive(platformBtns, initialPlatformBtn);
 
     toneBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        selectedTone = btn.dataset.tone;
+        selectedTone = btn.textContent.trim();
         toneBtns.forEach(b => b.classList.remove('bg-indigo'));
         btn.classList.add('bg-indigo');
       });
@@ -268,120 +144,50 @@
       });
     });
 
-    /* ---------- copy helper ---------- */
     async function copyToClipboard(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        try { await navigator.clipboard.writeText(text); return true; }
-        catch (e) { /* fall back */ }
-      }
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'absolute';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); document.body.removeChild(ta); return true; }
-      catch (e) { document.body.removeChild(ta); return false; }
+      try { await navigator.clipboard.writeText(text); return true; }
+      catch { return false; }
     }
 
-    /* ---------- generate action (fixed) ---------- */
     generateBtn.addEventListener('click', () => {
       if (placeholder) placeholder.style.display = 'none';
 
-      const nicheInput = (document.getElementById('niche').value || '').trim();
-      const niche = nicheInput || (currentLang === 'es' ? 'comida coreana' : 'korean food');
+      const niche = (document.getElementById('niche').value || 'comida coreana').trim();
       const contentType = document.getElementById('content-type').value;
       const audienceAge = document.getElementById('audience-age').value;
       const audienceGender = document.getElementById('audience-gender').value;
-      const outputFormat = document.querySelector('input[name="output-format"]:checked').value;
 
-      const jsonOutput = {
-        niche,
-        language: currentLang === 'es' ? 'Spanish' : 'English',
-        platform: selectedPlatform,
-        content_type: contentType,
-        audience_age: audienceAge,
-        audience_gender: audienceGender,
-        tone: selectedTone
-      };
+      const captionText = `✨ ¡Embárcate en una aventura de sabores que te cambiará la vida! 🚀 La ${niche} es más que solo comida, es una explosión de cultura, color y pasión en cada bocado. 🌶️🍜\n\nNo tengas miedo de probar algo nuevo. Cada plato, desde el picante kimchi hasta el reconfortante bibimbap, cuenta una historia. ¡Atrévete a descubrir tu nueva obsesión! 🔥\n\n¿Cuál es tu plato ${niche} favorito o cuál te mueres por probar? ¡Cuéntanos en los comentarios! 👇`;
+      const hashtagsText = `#ComidaCoreana #KFood #AventuraCulinaria #SaboresDeCorea #Instafood #FoodieEspañol #Kimchi #Bibimbap #AnimateAProbar`;
 
-      // Build localized caption + hashtags (hardcoded style as requested)
-      let captionText = '';
-      let hashtagsText = '';
-      if (currentLang === 'es') {
-        captionText = `✨ ¡Embárcate en una aventura de sabores que te cambiará la vida! 🚀 La ${niche} es más que solo comida, es una explosión de cultura, color y pasión en cada bocado. 🌶️🍜\n\nNo tengas miedo de probar algo nuevo. Cada plato, desde el picante kimchi hasta el reconfortante bibimbap, cuenta una historia. ¡Atrévete a descubrir tu nueva obsesión! 🔥\n\n¿Cuál es tu plato ${niche} favorito o cuál te mueres por probar? ¡Cuéntanos en los comentarios! 👇`;
-        hashtagsText = `#ComidaCoreana #KFood #AventuraCulinaria #SaboresDeCorea #Instafood #FoodieEspañol #Kimchi #Bibimbap #AnimateAProbar`;
-      } else {
-        captionText = `✨ Embark on a flavor adventure with ${niche}! 🚀 ${niche.charAt(0).toUpperCase() + niche.slice(1)} is more than food — it's a burst of culture, color and passion in every bite. 🌶️🍜\n\nDon't be afraid to try something new. From spicy kimchi to comforting bibimbap, every dish tells a story. Dare to find your next obsession! 🔥\n\nWhat's your favorite ${niche} dish or which one are you dying to try? Tell us in the comments! 👇`;
-        hashtagsText = `#KoreanFood #KFood #FlavorAdventure #TasteOfKorea #Instafood #Foodie #Kimchi #Bibimbap #TrySomethingNew`;
-      }
+      const fullPostText = `${captionText}\n\n${hashtagsText}`;
 
-      // Render output
-      let outputHtml = '';
-      if (outputFormat === 'json') {
-        const jsonString = JSON.stringify(jsonOutput, null, 2);
-        outputHtml = `
-          <div class="p-5 border border-white/20 rounded-lg bg-white/5 animate-fade-in">
-            <div class="flex justify-between items-center mb-3">
-              <span class="text-xs font-semibold uppercase text-purple-300 bg-purple-700/40 px-2 py-1 rounded-full">Generated JSON</span>
-              <button id="copy-json-btn" class="px-3 py-1 text-sm rounded text-gray-200 hover:bg-white/10">
-                <i class="fas fa-copy mr-1"></i>Copy
-              </button>
-            </div>
-            <pre class="text-xs text-gray-200 whitespace-pre-wrap">${jsonString}</pre>
+      const outputHtml = `
+        <div class="bg-slate-800/70 rounded-xl p-4 animate-fade-in">
+          <div class="flex justify-between items-center mb-4">
+            <h4 class="font-semibold text-gray-100">Vista Previa del Post</h4>
+            <button id="copy-post-btn" class="px-3 py-1 text-sm rounded bg-slate-700 hover:bg-slate-600 text-gray-300">
+              <i class="fas fa-copy mr-1"></i>Copiar Post
+            </button>
           </div>
-        `;
-      } else {
-        const fullPostText = `${captionText}\n\n${hashtagsText}`;
-        // image preview as gradient div to avoid broken image links
-        outputHtml = `
-          <div class="bg-slate-800/70 rounded-xl p-4 animate-fade-in">
-            <div class="flex justify-between items-center mb-4">
-              <h4 class="font-semibold text-gray-100">Post Preview</h4>
-              <button id="copy-post-btn" class="px-3 py-1 text-sm rounded bg-slate-700 hover:bg-slate-600 text-gray-300">
-                <i class="fas fa-copy mr-1"></i>Copy Post
-              </button>
+          <div class="border border-slate-600 rounded-lg overflow-hidden">
+            <div class="image-preview bg-gradient-to-r from-indigo-500 to-purple-600 text-white">
+              <img src="img/food.png" alt="Vista Previa" class="w-full h-full object-cover">
             </div>
-            <div class="border border-slate-600 rounded-lg overflow-hidden">
-              <div class="image-preview bg-gradient-to-r from-indigo-500 to-purple-600 text-white">
-                <img src="img/food.png" alt="Post Preview" class="w-full h-full object-cover">
-              </div>
-              
-              <div class="p-4">
-                <p class="text-gray-300 text-sm whitespace-pre-wrap">${fullPostText}</p>
-              </div>
+            <div class="p-4">
+              <p class="text-gray-300 text-sm whitespace-pre-wrap">${fullPostText}</p>
             </div>
           </div>
-        `;
-        // set innerHTML then hook copy handler
-        contentContainer.innerHTML = outputHtml;
-        const copyPostBtn = document.getElementById('copy-post-btn');
-        if (copyPostBtn) {
-          copyPostBtn.addEventListener('click', async () => {
-            try {
-              await copyToClipboard(fullPostText);
-              copyPostBtn.innerHTML = '<i class="fas fa-check mr-1"></i>Copied!';
-            } catch {
-              copyPostBtn.innerHTML = '<i class="fas fa-times mr-1"></i>Failed';
-            }
-            setTimeout(() => { copyPostBtn.innerHTML = '<i class="fas fa-copy mr-1"></i>Copy Post'; }, 2000);
-          });
-        }
-        return; // we already set contentContainer above for normal output
-      }
-
-      // For json path
+        </div>
+      `;
       contentContainer.innerHTML = outputHtml;
-      const copyJsonBtn = document.getElementById('copy-json-btn');
-      if (copyJsonBtn) {
-        copyJsonBtn.addEventListener('click', async () => {
-          try {
-            await copyToClipboard(JSON.stringify(jsonOutput, null, 2));
-            copyJsonBtn.innerHTML = '<i class="fas fa-check mr-1"></i>Copied!';
-          } catch {
-            copyJsonBtn.innerHTML = '<i class="fas fa-times mr-1"></i>Failed';
-          }
-          setTimeout(() => { copyJsonBtn.innerHTML = '<i class="fas fa-copy mr-1"></i>Copy'; }, 2000);
+
+      const copyPostBtn = document.getElementById('copy-post-btn');
+      if (copyPostBtn) {
+        copyPostBtn.addEventListener('click', async () => {
+          const success = await copyToClipboard(fullPostText);
+          copyPostBtn.innerHTML = success ? '<i class="fas fa-check mr-1"></i>¡Copiado!' : '<i class="fas fa-times mr-1"></i>Error';
+          setTimeout(() => { copyPostBtn.innerHTML = '<i class="fas fa-copy mr-1"></i>Copiar Post'; }, 2000);
         });
       }
     });

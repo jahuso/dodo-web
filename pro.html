@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SocialGenius - Modo Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, #8b5cf6, #4338ca, #1e1b4b);
+      min-height: 100vh;
+      color: #fff;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 1.5rem;
+      box-shadow: 0 0 25px rgba(139, 92, 246, 0.3);
+    }
+    .glow-btn {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      border-radius: 9999px;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      transition: all .2s ease;
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+    }
+    .glow-btn:hover {
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+      transform: translateY(-1px);
+    }
+    .glass-input, .glass-select {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 0.75rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+    }
+    .glass-input::placeholder { color: #d1d5db; }
+    .glass-select option { background: #1e1b4b; color: #fff; }
+    .image-preview { width:100%; height:12rem; border-radius: .5rem; display:flex; align-items:center; justify-content:center; font-weight:700; background: rgba(255,255,255,0.04); overflow:hidden; }
+    .platform-btn, .tone-btn { transition: all .15s ease; cursor:pointer; user-select:none; text-align: center;}
+    .platform-btn.bg-indigo { background-color: rgba(99,102,241,0.7); }
+    .platform-btn.inactive { background-color: rgba(255,255,255,0.06); }
+    .tone-btn.bg-indigo { background-color: rgba(99,102,241,0.7); }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fade-in 0.45s ease-out forwards; }
+  </style>
+</head>
+<body class="flex flex-col">
+  <header class="flex justify-between items-center px-8 py-6">
+    <div class="flex items-center space-x-3">
+      <i class="fas fa-rocket text-3xl text-indigo-400"></i>
+      <h1 class="text-2xl font-bold">SocialGenius</h1>
+    </div>
+        <nav class="flex items-center space-x-4">
+      <a href="landing.html" class="hover:text-indigo-300">Basic</a>
+      <a href="smart.html" class="hover:text-indigo-300">Smart</a>
+      <a href="pro.html" class="hover:text-indigo-300">Pro</a>
+      <a href="#" class="hover:text-indigo-300">Panel</a>
+      <a href="#" class="hover:text-indigo-300">Historial</a>
+      <div class="w-10 h-10 flex items-center justify-center bg-indigo-500 rounded-full">U</div>
+    </nav>
+  </header>
+
+  <main class="flex flex-col lg:flex-row justify-center items-start gap-10 px-8 py-6">
+
+    <div class="glass-card p-8 w-full lg:w-[480px]">
+      <h2 class="text-xl font-semibold mb-6">Modo Pro — Generador Avanzado de Publicaciones</h2>
+
+      <div class="space-y-5">
+        <input id="niche" class="glass-input" placeholder="Nicho (ej. Ropa deportiva)" />
+
+        <div>
+          <label class="block mb-2 text-sm">Plataforma</label>
+          <div class="flex gap-4">
+            <div class="platform-btn flex-1 py-3 rounded-lg platform-btn bg-indigo" data-platform="Instagram">Instagram</div>
+            <div class="platform-btn flex-1 py-3 rounded-lg platform-btn inactive" data-platform="TikTok">TikTok</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block mb-2 text-sm">Tipo de Contenido</label>
+          <select id="content-type" class="glass-select">
+            <option>Reel</option>
+            <option>Carrusel</option>
+            <option>Publicación (Título con Hashtags)</option>
+            <option selected>Publicación (Imagen con Texto)</option>
+            <option>Imagen Única</option>
+            <option>Historia</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block mb-2 text-sm">Edad de la Audiencia</label>
+            <select id="audience-age" class="glass-select">
+              <option selected>Adolescentes</option>
+              <option>Millennials</option>
+              <option>Gen Z</option>
+              <option>Profesionales</option>
+            </select>
+          </div>
+          <div>
+            <label class="block mb-2 text-sm">Género de la Audiencia</label>
+            <select id="audience-gender" class="glass-select">
+              <option selected>Todos</option>
+              <option>Masculino</option>
+              <option>Femenino</option>
+              <option>No binario</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block mb-2 text-sm">Tono</label>
+          <div class="flex gap-3 flex-wrap">
+            <div class="tone-btn px-4 py-2 rounded-lg bg-white/10 border border-white/20" data-tone="Divertido 😄">😄</div>
+            <div class="tone-btn px-4 py-2 rounded-lg bg-white/10 border border-white/20" data-tone="Profesional 👔">👔</div>
+            <div class="tone-btn px-4 py-2 rounded-lg bg-indigo border border-white/20" data-tone="Inspirador ✨">✨</div>
+            <div class="tone-btn px-4 py-2 rounded-lg bg-white/10 border border-white/20" data-tone="Casual 👋">👋</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block mb-2 text-sm">Actitud</label>
+          <select id="attitude" class="glass-select">
+            <option>Audaz</option>
+            <option>Amigable</option>
+            <option>Juguetón</option>
+            <option>Autoritario</option>
+            <option>Empático</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block mb-2 text-sm">Colores de Marca (elige o escribe)</label>
+          <div class="flex gap-3">
+            <input id="brand-color-1" type="color" value="#6366f1" class="glass-input" style="padding: .25rem .5rem; height: 48px; width: 70px;" />
+            <input id="brand-color-2" type="color" value="#8b5cf6" class="glass-input" style="padding: .25rem .5rem; height: 48px; width: 70px;" />
+            <select id="brand-palette" class="glass-select">
+              <option>Azul / Morado</option>
+              <option>Rojo / Naranja</option>
+              <option>Verde / Amarillo</option>
+              <option>Monocromático</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4">
+          <div>
+            <label class="block mb-2 text-sm">Arquetipo a Excluir</label>
+            <select id="excluding-archetype" class="glass-select">
+              <option>Ninguno</option>
+              <option>Héroe</option>
+              <option>Sabio</option>
+              <option>Explorador</option>
+              <option>Cuidador</option>
+              <option>Bufón</option>
+              <option>Amante</option>
+              <option>Hombre Corriente</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block mb-2 text-sm">Visión del Cliente</label>
+            <select id="client-insight" class="glass-select">
+              <option>Centrado en el cliente</option>
+              <option>Busca valor</option>
+              <option>Impulsado por tendencias</option>
+              <option>Enfocado en la calidad</option>
+              <option>Busca conveniencia</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block mb-2 text-sm">Formato de Salida</label>
+          <div class="flex gap-4">
+            <label class="flex items-center gap-2">
+              <input type="radio" name="output-format" value="normal" checked> <span>Normal</span>
+            </label>
+            <label class="flex items-center gap-2">
+              <input type="radio" name="output-format" value="json"> JSON
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-center mt-6">
+        <button id="generate-btn" class="glow-btn w-full">Generar Contenido Pro 🚀</button>
+      </div>
+    </div>
+
+    <div class="glass-card p-8 w-full lg:w-[480px]">
+      <h3 class="text-lg font-semibold mb-4">Contenido Generado ✨</h3>
+      <div id="generated-content-container" class="h-[540px] overflow-auto">
+        <div id="placeholder" class="p-4 border border-white/20 rounded-lg bg-white/5 text-center text-sm text-gray-300">
+          Llena el formulario y haz clic en "Generar Contenido Pro" para previsualizar la publicación
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+  (function(){
+    const platformBtns = Array.from(document.querySelectorAll('.platform-btn'));
+    const toneBtns = Array.from(document.querySelectorAll('.tone-btn'));
+    let selectedPlatform = 'Instagram';
+    let selectedTone = 'Inspirador ✨';
+
+    function setActivePlatform(btn) {
+      platformBtns.forEach(b => { b.classList.remove('bg-indigo','active'); b.classList.add('inactive'); });
+      btn.classList.remove('inactive');
+      btn.classList.add('bg-indigo','active');
+      selectedPlatform = btn.dataset.platform;
+    }
+
+    const initialPlatform = platformBtns.find(b => b.dataset.platform === selectedPlatform);
+    if (initialPlatform) setActivePlatform(initialPlatform);
+    platformBtns.forEach(b => b.addEventListener('click', () => setActivePlatform(b)));
+
+    toneBtns.forEach(b => {
+      b.addEventListener('click', () => {
+        toneBtns.forEach(x => { x.classList.remove('bg-indigo'); x.classList.remove('border-white/20'); x.classList.add('bg-white/10'); });
+        b.classList.add('bg-indigo');
+        b.classList.add('border-white/20');
+        b.classList.remove('bg-white/10');
+        selectedTone = b.dataset.tone;
+      });
+    });
+
+    const initialToneBtn = toneBtns.find(b => b.dataset.tone === selectedTone);
+    if (initialToneBtn) {
+      toneBtns.forEach(b => b.classList.remove('bg-indigo'));
+      initialToneBtn.classList.add('bg-indigo');
+    }
+
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); return true; } catch {}
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'absolute';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); document.body.removeChild(ta); return true; } catch { document.body.removeChild(ta); return false; }
+    }
+
+    document.getElementById('generate-btn').addEventListener('click', () => {
+      const niche = (document.getElementById('niche').value || 'tu nicho').trim();
+      const contentType = document.getElementById('content-type').value;
+      const audienceAge = document.getElementById('audience-age').value;
+      const audienceGender = document.getElementById('audience-gender').value;
+      const attitude = document.getElementById('attitude').value;
+      const brandColor1 = document.getElementById('brand-color-1').value;
+      const brandColor2 = document.getElementById('brand-color-2').value;
+      const brandPalette = document.getElementById('brand-palette').value;
+      const excludingArchetype = document.getElementById('excluding-archetype').value;
+      const clientInsight = document.getElementById('client-insight').value;
+      const outputFormat = document.querySelector('input[name="output-format"]:checked').value;
+
+      const opener = `✨ Eleva tu contenido de ${niche} — creado para ${audienceAge} en ${selectedPlatform}.`;
+      const body = `Este tipo de contenido (${contentType.toLowerCase()}) utiliza un tono ${attitude.toLowerCase()}, manteniendo la perspectiva del cliente (${clientInsight.toLowerCase()}) como prioridad. Está diseñado para evitar el arquetipo "${excludingArchetype.toLowerCase()}" y seguir una paleta de colores ${brandPalette.toLowerCase()} (${brandColor1}, ${brandColor2}).`;
+      const cta = `Cuéntanos cuál es tu artículo de ${niche} favorito en los comentarios 👇`;
+
+      let tonePrefix = '';
+      if (selectedTone.includes('Divertido')) tonePrefix = '😂';
+      else if (selectedTone.includes('Profesional')) tonePrefix = '📈';
+      else if (selectedTone.includes('Inspirador')) tonePrefix = '✨';
+      else tonePrefix = '👋';
+
+      const captionText = `${tonePrefix} ${opener}\n\n${body}\n\n${cta}`;
+      const safeNiche = niche.replace(/\s+/g, '');
+      const hashtags = [`#${safeNiche}`, `#${selectedPlatform}`, `#${attitude.replace(/\s+/g,'')}`, `#${clientInsight.replace(/\s+/g,'')}`].join(' ');
+
+      const jsonOutput = {
+        niche,
+        plataforma: selectedPlatform,
+        tipo_de_contenido: contentType,
+        edad_audiencia: audienceAge,
+        genero_audiencia: audienceGender,
+        tono: selectedTone,
+        actitud: attitude,
+        colores_de_marca: [brandColor1, brandColor2],
+        paleta_de_marca: brandPalette,
+        arquetipo_excluido: excludingArchetype,
+        vision_cliente: clientInsight,
+        titulo: captionText,
+        hashtags
+      };
+
+      const contentContainer = document.getElementById('generated-content-container');
+
+      if (outputFormat === 'normal') {
+        const fullPostText = `${captionText}\n\n${hashtags}`;
+        contentContainer.innerHTML = `
+          <div class="p-5 border border-white/20 rounded-lg bg-white/5 animate-fade-in">
+            <div class="flex justify-between items-center mb-3">
+              <h4 class="text-sm font-semibold text-gray-100">Vista Previa de la Publicación</h4>
+              <div class="flex gap-2">
+                <button id="copy-post-btn" class="px-3 py-1 text-sm rounded bg-slate-700 hover:bg-slate-600 text-gray-300">
+                  <i class="fas fa-copy mr-1"></i>Copiar Publicación
+                </button>
+              </div>
+            </div>
+            <div class="border border-slate-600 rounded-lg overflow-hidden">
+              <div class="image-preview bg-gradient-to-r from-indigo-500 to-purple-600 text-white">
+                <div style="padding:1rem; text-align:center;">Sin imagen (Modo Pro) — solo vista previa</div>
+              </div>
+              <div class="p-4">
+                <p class="text-gray-300 text-sm whitespace-pre-wrap">${fullPostText}</p>
+                <hr class="my-3 border-white/10" />
+                <small class="text-xs text-gray-400">Meta: Actitud: ${attitude} • Excluyendo: ${excludingArchetype} • Visión: ${clientInsight}</small>
+              </div>
+            </div>
+          </div>
+        `;
+        const copyPostBtn = document.getElementById('copy-post-btn');
+        if (copyPostBtn) {
+          copyPostBtn.addEventListener('click', async () => {
+            try {
+              await copyToClipboard(fullPostText);
+              copyPostBtn.innerHTML = '<i class="fas fa-check mr-1"></i>¡Copiado!';
+            } catch {
+              copyPostBtn.innerHTML = '<i class="fas fa-times mr-1"></i>Falló';
+            }
+            setTimeout(() => { copyPostBtn.innerHTML = '<i class="fas fa-copy mr-1"></i>Copiar Publicación'; }, 2000);
+          });
+        }
+      } else {
+        const jsonString = JSON.stringify(jsonOutput, null, 2);
+        contentContainer.innerHTML = `
+          <div class="p-5 border border-white/20 rounded-lg bg-white/5 animate-fade-in">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs font-semibold uppercase text-purple-300 bg-purple-700/40 px-2 py-1 rounded-full">JSON Generado</span>
+              <button id="copy-json-btn" class="px-3 py-1 text-sm rounded text-gray-200 hover:bg-white/10">
+                <i class="fas fa-copy mr-1"></i>Copiar
+              </button>
+            </div>
+            <pre class="text-xs bg-black/30 p-3 rounded-md overflow-auto whitespace-pre-wrap"><code class="language-json">${jsonString}</code></pre>
+          </div>
+        `;
+        const copyJsonBtn = document.getElementById('copy-json-btn');
+        if (copyJsonBtn) {
+          copyJsonBtn.addEventListener('click', async () => {
+            try {
+              await copyToClipboard(jsonString);
+              copyJsonBtn.innerHTML = '<i class="fas fa-check mr-1"></i>¡Copiado!';
+            } catch {
+              copyJsonBtn.innerHTML = '<i class="fas fa-times mr-1"></i>Falló';
+            }
+            setTimeout(() => { copyJsonBtn.innerHTML = '<i class="fas fa-copy mr-1"></i>Copiar'; }, 2000);
+          });
+        }
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
